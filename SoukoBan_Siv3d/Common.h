@@ -1,15 +1,13 @@
-﻿# include <Siv3D.hpp> // Siv3D v0.6.16
-# include <memory>
-# include "Map.h"
-# include "Player.h"
-# include "Block.h"
+﻿# pragma once
+# include <Siv3D.hpp> // Siv3D v0.6.16
 
+//シーンのステート
+enum class SceneState {
+	Title,
+	Game
+};
 
-
-void Main()
-{
-	
-}
+using App = SceneManager<SceneState>;
 
 //
 // - Debug ビルド: プログラムの最適化を減らす代わりに、エラーやクラッシュ時に詳細な情報を得られます。
