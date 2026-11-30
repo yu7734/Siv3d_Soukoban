@@ -10,7 +10,7 @@ public:
 	virtual void Move() = 0;
 	void CheckMove(int dir);
 	virtual void NextPosition(Grid<int32> csv);
-	void Draw(); //描画
+	void Draw() const; //描画
 
 	Point GetCurrentPosition();//座標変数のゲッター
 	Point GetNextVector(int dir);	   //次に移動する向き

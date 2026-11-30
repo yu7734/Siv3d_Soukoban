@@ -1,11 +1,28 @@
-﻿# include <Siv3D.hpp> // Siv3D v0.6.16
+﻿# pragma once
+# include <memory>
+# include "Common.h"
+# include "Map.h"
+# include "Player.h"
+# include "Block.h"
 
+//ゲームシーン
+class Game : public App::Scene {
+public:
 
+	Game(const InitData& init);
 
-void Main()
-{
-	
-}
+	void update() override;
+
+	void draw() const override;
+
+private:
+
+	std::unique_ptr<Map> map = std::make_unique<Map>();//インスタンスを安全に生成
+	Grid<int32> csvPath = map->LoadCSV(U"example/map.csv");
+
+	std::unique_ptr<Player> player = std::make_unique<Player>(map->Get_Player_Start().x, map->Get_Player_Start().y);//プレイヤー生成
+	Array<Block> blocks;//ブロック（配列）生成
+};
 
 //
 // - Debug ビルド: プログラムの最適化を減らす代わりに、エラーやクラッシュ時に詳細な情報を得られます。

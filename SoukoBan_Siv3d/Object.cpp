@@ -11,7 +11,7 @@ Object::Object(int x, int y) : currentPosition{ x, y },
 
 }
 
-void Object::Draw() {
+void Object::Draw() const {
 	texture.draw(currentPosition.x * Map::Get_MAP_CHIP_SIZE(),
 				 currentPosition.y * Map::Get_MAP_CHIP_SIZE());
 }

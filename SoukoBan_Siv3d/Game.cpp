@@ -1,10 +1,29 @@
 ﻿# include "Game.h"
 
+Game::Game(const InitData& init)
+	: IScene{ init } {
 
+	for (int i = 0; i < map->Get_Block_Start().size(); ++i) {
+		//emplace_backで空の配列に要素を増やし、その中にデータを入れる（コピーは省いて）
+		blocks.emplace_back(map->Get_Block_Start()[i].x, map->Get_Block_Start()[i].y);//ブロックのスタート位置を代入
+	}
+}
 
-void Main()
-{
-	
+void Game::update() {
+
+	player->Move();
+	player->NextPosition(csvPath, blocks);
+}
+
+void Game::draw() const {
+
+	map->DrawMap();
+
+	player->Draw();
+
+	for (const auto& block : blocks) {
+		block.Draw();
+	}
 }
 
 //

@@ -1,38 +1,31 @@
 ﻿# include <Siv3D.hpp> // Siv3D v0.6.16
-# include <memory>
-# include "Map.h"
-# include "Player.h"
-# include "Block.h"
+# include "Common.h"
+# include "Title.h"
+# include "Game.h"
 
 
 
 void Main()
 {
-	auto map = std::make_unique<Map>();//インスタンスを安全に生成
-	Grid<int32> csvPath = map->LoadCSV(U"example/map.csv");
+	//フォント登録
+	FontAsset::Register(U"TitleFont", FontMethod::MSDF, 48, U"example/font/RocknRoll/RocknRollOne-Regular.ttf");
+	FontAsset(U"TitleFont").setBufferThickness(4);
 
-	auto player = std::make_unique<Player>(map->Get_Player_Start().x, map->Get_Player_Start().y);//プレイヤー生成
-	Array<Block> blocks;//ブロック（配列）生成
-	for (int i = 0; i < map->Get_Block_Start().size(); ++i) {
-		//emplace_backで空の配列に要素を増やし、その中にデータを入れる（コピーは省いて）
-		blocks.emplace_back(map->Get_Block_Start()[i].x, map->Get_Block_Start()[i].y);//ブロックのスタート位置を代入
-	}
+	FontAsset::Register(U"Bold", FontMethod::MSDF, 48, Typeface::Bold);
+
+	//シーン管理
+	App manager;
+	manager.add<Title>(SceneState::Title);
+	manager.add<Game>(SceneState::Game);
 
 	// 背景の色を設定する | Set the background color
 	Scene::SetBackground(ColorF{ 0.6, 0.8, 0.7 });
 
 	while (System::Update())
 	{
-		map->DrawMap();
-
-		player->Draw();
-		player->Move();
-		//player->NextPosition(csvPath, blocks);
-
-		for (int i = 0; i < map->Get_Block_Start().size(); ++i) {
-			blocks[i].Draw();
+		if (not manager.update()) {
+			break;
 		}
-		player->NextPosition(csvPath, blocks);
 	}
 }
 

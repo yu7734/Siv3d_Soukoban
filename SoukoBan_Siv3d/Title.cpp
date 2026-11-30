@@ -29,7 +29,7 @@ void Title::draw() const {
 	//ボタン描画
 	{
 		m_startButton.draw(ColorF{ 1.0, m_startTransition.value() }).drawFrame(2);
-		m_exitButton.draw(ColorF{ 1.0, m_startTransition.value() }).drawFrame(2);
+		m_exitButton.draw(ColorF{ 1.0, m_exitTransition.value() }).drawFrame(2);
 
 		const Font& boldFont = FontAsset(U"Bold");
 		boldFont(U"PLAY").drawAt(36, m_startButton.center(), ColorF{ 0.1 });
