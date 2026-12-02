@@ -1,5 +1,5 @@
 ﻿#include "Player.h"
-//#include "Block.h"
+#include "Block.h"
 
 Player::Player(int x, int y) : Object(x, y) {
 	texture = Texture{ U"example/Images/player_01.png" };
@@ -54,6 +54,8 @@ void Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
 			if (canPush) {
 				blocks[i].SetCurrentPosition(blockNext);
 				currentPosition = nextPosition;
+				blocks[i].OnTarget(csvPath);
+
 			}
 			//ブロックの先が押せない場合
 			else {

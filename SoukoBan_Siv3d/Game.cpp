@@ -13,6 +13,9 @@ void Game::update() {
 
 	player->Move();
 	player->NextPosition(csvPath, blocks);
+	if (CheckClear(blocks)) {
+		
+	}
 }
 
 void Game::draw() const {
@@ -24,6 +27,15 @@ void Game::draw() const {
 	for (const auto& block : blocks) {
 		block.Draw();
 	}
+}
+
+bool Game::CheckClear(Array<Block>& blocks) {
+	for (int i = 0; i < blocks.size(); ++i) {
+		if (!blocks[i].OnTarget(csvPath)) {
+			return false;
+		}
+	}
+	return true;
 }
 
 //

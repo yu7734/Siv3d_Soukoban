@@ -15,6 +15,8 @@ public:
 
 	void draw() const override;
 
+	bool CheckClear(Array<Block>& blocks);
+
 private:
 
 	std::unique_ptr<Map> map = std::make_unique<Map>();//インスタンスを安全に生成
