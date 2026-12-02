@@ -54,7 +54,7 @@ void Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
 			if (canPush) {
 				blocks[i].SetCurrentPosition(blockNext);
 				currentPosition = nextPosition;
-				blocks[i].OnTarget(csvPath);
+				//blocks[i].OnTarget(csvPath);
 
 			}
 			//ブロックの先が押せない場合

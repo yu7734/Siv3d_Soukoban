@@ -10,7 +10,6 @@ void Block::Move() {
 
 bool Block::OnTarget(Grid<int32> csv) {
 	if (csv[currentPosition] == 2) {
-		Print << currentPosition;
 		return true;
 	}
 	return false;
