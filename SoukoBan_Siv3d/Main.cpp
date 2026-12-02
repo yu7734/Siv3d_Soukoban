@@ -9,6 +9,7 @@ void Main()
 {
 	//フォント登録
 	FontAsset::Register(U"TitleFont", FontMethod::MSDF, 48, U"example/font/RocknRoll/RocknRollOne-Regular.ttf");
+	//バッファ（余白）
 	FontAsset(U"TitleFont").setBufferThickness(4);
 
 	FontAsset::Register(U"Bold", FontMethod::MSDF, 48, Typeface::Bold);

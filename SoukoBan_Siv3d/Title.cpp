@@ -11,7 +11,7 @@ void Title::update() {
 	m_exitTransition.update(m_exitButton.mouseOver());
 
 	if (m_startButton.leftClicked()) { //ゲームへ
-		changeScene(SceneState::Game);
+		changeScene(SceneState::Game, 1.0s);
 	}
 	else if (m_exitButton.leftClicked()) { //終了
 		System::Exit();
@@ -33,7 +33,7 @@ void Title::draw() const {
 
 		const Font& boldFont = FontAsset(U"Bold");
 		boldFont(U"PLAY").drawAt(36, m_startButton.center(), ColorF{ 0.1 });
-		boldFont(U"PLAY").drawAt(36, m_exitButton.center(), ColorF{ 0.1 });
+		boldFont(U"EXIT").drawAt(36, m_exitButton.center(), ColorF{ 0.1 });
 	}
 }
 

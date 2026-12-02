@@ -36,15 +36,30 @@ void Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
 		if (nextPosition == blocks[i].GetCurrentPosition()) {
 			Point blockNext = nextPosition + GetNextVector(direction);
 
-			//ブロックの先が押せない場合
-			if (csvPath[blockNext] == 1 || blockNext == blocks[i].GetCurrentPosition()) {
-				nextPosition = currentPosition;
+			//ブロックの先が押せるか調べる
+			bool canPush = true;
+			//先が壁か
+			if (csvPath[blockNext] == 1) {
+				canPush = false;
 			}
+
+			//先がブロックか
+			for (int j = 0; j < blocks.size(); ++j) {
+				if (blockNext == blocks[j].GetCurrentPosition()) {
+					canPush = false;
+				}
+			}
+
 			//何も無い場合動かす
-			else {
+			if (canPush) {
 				blocks[i].SetCurrentPosition(blockNext);
 				currentPosition = nextPosition;
 			}
+			//ブロックの先が押せない場合
+			else {
+				nextPosition = currentPosition;
+			}
+			break; //該当ブロックは1つだけなので抜ける
 		}
 	}
 
