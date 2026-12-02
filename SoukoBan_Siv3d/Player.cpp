@@ -50,7 +50,7 @@ void Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
 				}
 			}
 
-			//何も無い場合動かす
+			//調べ終わったら実行
 			if (canPush) {
 				blocks[i].SetCurrentPosition(blockNext);
 				currentPosition = nextPosition;
