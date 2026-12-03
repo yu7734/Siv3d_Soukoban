@@ -11,4 +11,9 @@ public:
 	void NextPosition(Grid<int32> csv, Array<Block>& blocks);
 
 	int16 GetDirection();
+
+	void SetIsClear(bool set);
+
+private:
+	bool isClear;
 };

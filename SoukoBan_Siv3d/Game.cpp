@@ -14,7 +14,7 @@ void Game::update() {
 	player->Move();
 	player->NextPosition(csvPath, blocks);
 	if (CheckClear(blocks)) {
-		
+		player->SetIsClear(true);
 	}
 }
 

@@ -1,12 +1,13 @@
 ﻿#include "Player.h"
 #include "Block.h"
 
-Player::Player(int x, int y) : Object(x, y) {
+Player::Player(int x, int y) : Object(x, y), isClear(false){
 	texture = Texture{ U"example/Images/player_01.png" };
 }
 
 //移動処理
 void Player::Move() {
+	if (isClear) return;//クリアしていたら操作不可
 	if (KeyLeft.down()) {
 		direction = LEFT;
 		nextPosition += GetNextVector(direction);//左に1マス移動
@@ -73,3 +74,5 @@ void Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
 }
 
 int16 Player::GetDirection() { return direction; }
+
+void Player::SetIsClear(bool set) { isClear = set; }
