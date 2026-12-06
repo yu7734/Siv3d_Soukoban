@@ -15,15 +15,22 @@ public:
 
 	void draw() const override;
 
-	bool CheckClear(Array<Block>& blocks);
+	void GameClear();
+
+	void DrawGameClear() const;
+
+	bool CheckClear(Array<Block>& blocks) const;
 
 private:
 
 	std::unique_ptr<Map> map = std::make_unique<Map>();//インスタンスを安全に生成
 	Grid<int32> csvPath = map->LoadCSV(U"example/map.csv");
+	Rect blackTranspairentImage;
 
 	std::unique_ptr<Player> player = std::make_unique<Player>(map->Get_Player_Start().x, map->Get_Player_Start().y);//プレイヤー生成
 	Array<Block> blocks;//ブロック（配列）生成
+
+	bool isGameClear;
 };
 
 //
