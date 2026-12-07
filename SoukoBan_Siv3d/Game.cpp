@@ -1,8 +1,6 @@
 ﻿# include "Game.h"
 
-Game::Game(const InitData& init)
-	: IScene{ init }, blackTranspairentImage{ 0, 0, Scene::Width(), Scene::Height() },
-	isGameClear(false) {
+Game::Game(const InitData& init): IScene{ init }, gameClear(init) {
 	for (int i = 0; i < map->Get_Block_Start().size(); ++i) {
 		//emplace_backで空の配列に要素を増やし、その中にデータを入れる（コピーは省いて）
 		blocks.emplace_back(map->Get_Block_Start()[i].x, map->Get_Block_Start()[i].y);//ブロックのスタート位置を代入
@@ -15,7 +13,7 @@ void Game::update() {
 	player->NextPosition(csvPath, blocks);
 	if (CheckClear(blocks)) {
 		player->SetIsClear(true);
-		GameClear();
+		gameClear.updateGameClear();
 	}
 
 }
@@ -30,19 +28,7 @@ void Game::draw() const {
 		block.Draw();
 	}
 
-	DrawGameClear();
-}
-
-void Game::GameClear() {
-	isGameClear = true;
-}
-
-//ゲームクリア後に描画する
-void Game::DrawGameClear() const {
-	if (!isGameClear) return;
-	blackTranspairentImage.draw(ColorF(0.0, 0.5));
-
-	clearFont(U"GameClear").drawAt(80, Vec2{ Scene::Width() / 2,Scene::Height() / 4 });
+	gameClear.DrawGameClear();
 }
 
 //ブロックを全てゴールに配置したか?

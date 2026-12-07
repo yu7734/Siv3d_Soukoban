@@ -4,6 +4,7 @@
 # include "Map.h"
 # include "Player.h"
 # include "Block.h"
+# include "GameClear.h"
 
 //ゲームシーン
 class Game : public App::Scene {
@@ -14,10 +15,6 @@ public:
 	void update() override;
 
 	void draw() const override;
-
-	void GameClear();
-
-	void DrawGameClear() const;
 
 	bool CheckClear(Array<Block>& blocks) const;
 
@@ -30,9 +27,7 @@ private:
 	std::unique_ptr<Player> player = std::make_unique<Player>(map->Get_Player_Start().x, map->Get_Player_Start().y);//プレイヤー生成
 	Array<Block> blocks;//ブロック（配列）生成
 
-	const Font clearFont{ FontMethod::MSDF, 48, Typeface::Medium };
-
-	bool isGameClear;
+	GameClear gameClear;
 };
 
 //
