@@ -37,11 +37,15 @@ void Game::GameClear() {
 	isGameClear = true;
 }
 
+//ゲームクリア後に描画する
 void Game::DrawGameClear() const {
 	if (!isGameClear) return;
 	blackTranspairentImage.draw(ColorF(0.0, 0.5));
+
+	clearFont(U"GameClear").drawAt(80, Vec2{ Scene::Width() / 2,Scene::Height() / 4 });
 }
 
+//ブロックを全てゴールに配置したか?
 bool Game::CheckClear(Array<Block>& blocks) const {
 	for (int i = 0; i < blocks.size(); ++i) {
 		if (!blocks[i].OnTarget(csvPath)) {

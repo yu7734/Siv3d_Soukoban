@@ -30,6 +30,8 @@ private:
 	std::unique_ptr<Player> player = std::make_unique<Player>(map->Get_Player_Start().x, map->Get_Player_Start().y);//プレイヤー生成
 	Array<Block> blocks;//ブロック（配列）生成
 
+	const Font clearFont{ FontMethod::MSDF, 48, Typeface::Medium };
+
 	bool isGameClear;
 };
 
