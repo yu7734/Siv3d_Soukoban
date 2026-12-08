@@ -8,25 +8,28 @@ Player::Player(int x, int y) : Object(x, y), isClear(false){
 //移動処理
 void Player::Move() {
 	if (isClear) return;//クリアしていたら操作不可
-	if (KeyLeft.down()) {
+	if (KeyLeft.down() || KeyA.down()) {
 		direction = LEFT;
 		nextPosition += GetNextVector(direction);//左に1マス移動
 	}
-	else if (KeyRight.down()) {
+	else if (KeyRight.down() || KeyD.down()) {
 		direction = RIGHT;
 		nextPosition += GetNextVector(direction);
 	}
-	else if (KeyUp.down()) {
+	else if (KeyUp.down() || KeyW.down()) {
 		direction = UP;
 		nextPosition += GetNextVector(direction);
 	}
-	else if (KeyDown.down()) {
+	else if (KeyDown.down() || KeyS.down()) {
 		direction = DOWN;
 		nextPosition += GetNextVector(direction);
 	}
 }
 
-void Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
+bool Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
+
+	const Point before = currentPosition;
+
 	//移動先が壁の場合
 	if (csvPath[nextPosition] == 1) {
 		//nextPositionを現在の座標にする
@@ -55,7 +58,6 @@ void Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
 			if (canPush) {
 				blocks[i].SetCurrentPosition(blockNext);
 				currentPosition = nextPosition;
-				//blocks[i].OnTarget(csvPath);
 
 			}
 			//ブロックの先が押せない場合
@@ -71,6 +73,9 @@ void Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
 		//歩行の進歩を戻す
 		currentPosition = nextPosition;
 	}
+
+	//移動が成功していれば返す（moveCount用に）
+	return currentPosition != before;
 }
 
 int16 Player::GetDirection() { return direction; }

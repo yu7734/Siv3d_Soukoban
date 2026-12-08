@@ -22,6 +22,10 @@ public:
 
 	void DrawResetButton() const;
 
+	void MoveCount();
+
+	void DrawMoveCount() const;
+
 private:
 
 	std::unique_ptr<Map> map = std::make_unique<Map>();//インスタンスを安全に生成
@@ -38,6 +42,8 @@ private:
 	Transition m_ResetTransition{0.3s, 0.1s};
 
 	const Font& boldFont = FontAsset(U"Bold");
+
+	int32 m_moveCount;
 };
 
 //

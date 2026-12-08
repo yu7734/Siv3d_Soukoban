@@ -8,7 +8,7 @@ public:
 
 	void Move() override;
 
-	void NextPosition(Grid<int32> csv, Array<Block>& blocks);
+	bool NextPosition(Grid<int32> csv, Array<Block>& blocks);
 
 	int16 GetDirection();
 
