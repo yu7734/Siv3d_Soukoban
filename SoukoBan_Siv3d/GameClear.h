@@ -9,6 +9,7 @@ public:
 	void updateGameClear();
 
 	void DrawGameClear() const;
+
 private:
 
 	const Rect m_blackTranspairentImage{ 0, 0, Scene::Width(), Scene::Height() };

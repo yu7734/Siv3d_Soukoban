@@ -16,6 +16,8 @@ void Game::update() {
 		gameClear.updateGameClear();
 	}
 
+	Reset();
+
 }
 
 void Game::draw() const {
@@ -28,6 +30,8 @@ void Game::draw() const {
 		block.Draw();
 	}
 
+	DrawResetButton();
+
 	gameClear.DrawGameClear();
 }
 
@@ -39,6 +43,22 @@ bool Game::CheckClear(Array<Block>& blocks) const {
 		}
 	}
 	return true;
+}
+
+//リセット処理
+void Game::Reset() {
+	if (CheckClear(blocks)) return;
+
+	m_ResetTransition.update(m_ResetButton.mouseOver());
+
+	if (m_ResetButton.leftClicked()) {
+		changeScene(SceneState::Game, 1s);
+	}
+}
+
+void Game::DrawResetButton() const {
+	m_ResetButton.draw(ColorF{ 1.0, m_ResetTransition.value() }).drawFrame(2);
+	boldFont(U"Reset").drawAt(24, m_ResetButton.center(), ColorF{ 0.1 });
 }
 
 //

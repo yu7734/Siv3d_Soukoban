@@ -12,8 +12,8 @@ Object::Object(int x, int y) : currentPosition{ x, y },
 }
 
 void Object::Draw() const {
-	texture.draw(currentPosition.x * Map::Get_MAP_CHIP_SIZE(),
-				 currentPosition.y * Map::Get_MAP_CHIP_SIZE());
+	texture.draw(currentPosition.x * Map::Get_MAP_CHIP_SIZE() + Scene::Width() / 5,
+				 currentPosition.y * Map::Get_MAP_CHIP_SIZE() + Scene::Height() / 5);
 }
 
 void Object::NextPosition(Grid<int32> csv) {

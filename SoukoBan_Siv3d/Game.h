@@ -18,6 +18,10 @@ public:
 
 	bool CheckClear(Array<Block>& blocks) const;
 
+	void Reset();
+
+	void DrawResetButton() const;
+
 private:
 
 	std::unique_ptr<Map> map = std::make_unique<Map>();//インスタンスを安全に生成
@@ -28,6 +32,12 @@ private:
 	Array<Block> blocks;//ブロック（配列）生成
 
 	GameClear gameClear;
+
+	RoundRect m_ResetButton{ Vec2{ 20, 500 },100, 50, 8  };
+
+	Transition m_ResetTransition{0.3s, 0.1s};
+
+	const Font& boldFont = FontAsset(U"Bold");
 };
 
 //

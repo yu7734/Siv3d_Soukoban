@@ -50,7 +50,8 @@ void Map::DrawMap() {
 	for (int y = 0; y < static_cast<int32> (m_map_Layer.height()); ++y) {
 		for (int x = 0; x < static_cast<int32>(m_map_Layer.width()); ++x) {
 			//マップチップの描画座標
-			const Point pos{ (x * Map::MAP_CHIP_SIZE), (y * Map::MAP_CHIP_SIZE) };
+			const Point pos{ (x * Map::MAP_CHIP_SIZE) + Scene::Width() / 5,
+				(y * Map::MAP_CHIP_SIZE) + Scene::Height() / 5 };
 			m_MapChip_Images[0].draw(pos);//床を描画
 
 			const int32 imap = m_map_Layer[y][x];
