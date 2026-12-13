@@ -10,7 +10,7 @@ public:
 	virtual void Move() = 0;
 	void CheckMove(int dir);
 	virtual void NextPosition(Grid<int32> csv);
-	void Draw() const; //描画
+	virtual void Draw() const; //描画
 
 	Point GetCurrentPosition();//座標変数のゲッター
 	Point GetNextVector(int dir);	   //次に移動する向き
@@ -22,6 +22,6 @@ protected:
 	Point currentPosition; //現在の座標
 	int16 direction;	   //向き
 	Rect rect;
-	Texture texture;//画像
+	Array<Texture> textures;//画像
 
 };

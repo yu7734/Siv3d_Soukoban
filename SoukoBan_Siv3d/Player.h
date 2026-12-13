@@ -7,6 +7,7 @@ public:
 	Player(int x, int y);
 
 	void Move() override;
+	void Draw() const override;
 
 	bool NextPosition(Grid<int32> csv, Array<Block>& blocks);
 

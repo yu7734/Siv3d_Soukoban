@@ -12,7 +12,7 @@ Object::Object(int x, int y) : currentPosition{ x, y },
 }
 
 void Object::Draw() const {
-	texture.draw(currentPosition.x * Map::Get_MAP_CHIP_SIZE() + Scene::Width() / 5,
+	textures[0].draw(currentPosition.x * Map::Get_MAP_CHIP_SIZE() + Scene::Width() / 5,
 				 currentPosition.y * Map::Get_MAP_CHIP_SIZE() + Scene::Height() / 5);
 }
 
