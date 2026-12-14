@@ -26,6 +26,8 @@ public:
 
 	void DrawMoveCount() const;
 
+	void DrawMinMove() const;
+
 private:
 
 	std::unique_ptr<Map> map = std::make_unique<Map>();//インスタンスを安全に生成
@@ -43,6 +45,7 @@ private:
 
 	const Font& boldFont = FontAsset(U"Bold");
 
+	const int32 m_minMove = 9;
 	int32 m_moveCount;
 };
 
