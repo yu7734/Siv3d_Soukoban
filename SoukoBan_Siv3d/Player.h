@@ -16,5 +16,5 @@ public:
 	void SetIsClear(bool set);
 
 private:
-	bool isClear;
+	bool m_isClear;
 };

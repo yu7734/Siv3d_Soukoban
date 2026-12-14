@@ -1,7 +1,7 @@
 ﻿#include "Player.h"
 #include "Block.h"
 
-Player::Player(int x, int y) : Object(x, y), isClear(false) {
+Player::Player(int x, int y) : Object(x, y), m_isClear(false) {
 	textures = { Texture{ U"example/Images/player_04.png" },
 		Texture{ U"example/Images/player_01.png" },
 		Texture{ U"example/Images/player_15.png" },
@@ -10,7 +10,7 @@ Player::Player(int x, int y) : Object(x, y), isClear(false) {
 
 //移動処理
 void Player::Move() {
-	if (isClear) return;//クリアしていたら操作不可
+	if (m_isClear) return;//クリアしていたら操作不可
 	if (KeyLeft.down() || KeyA.down()) {
 		direction = LEFT;
 		nextPosition += GetNextVector(direction);//左に1マス移動
@@ -106,4 +106,4 @@ void Player::Draw() const {
 
 int16 Player::GetDirection() { return direction; }
 
-void Player::SetIsClear(bool set) { isClear = set; }
+void Player::SetIsClear(bool set) { m_isClear = set; }
