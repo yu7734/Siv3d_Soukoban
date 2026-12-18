@@ -72,7 +72,7 @@ void Game::DrawResetButton() const {
 void Game::MoveCount() {
 
 	//移動していればカウントする
-	if (player->NextPosition(csvPath, blocks)) {
+	if (player->TryMove(csvPath, blocks)) {
 		++m_moveCount;
 	}
 }

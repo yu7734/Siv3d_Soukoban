@@ -9,7 +9,7 @@ public:
 	void Move() override;
 	void Draw() const override;
 
-	bool NextPosition(Grid<int32> csv, Array<Block>& blocks);
+	bool TryMove(Grid<int32> csv, Array<Block>& blocks);
 
 	int16 GetDirection();
 

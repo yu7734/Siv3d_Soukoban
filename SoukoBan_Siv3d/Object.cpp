@@ -16,7 +16,7 @@ void Object::Draw() const {
 				 currentPosition.y * Map::Get_MAP_CHIP_SIZE() + Scene::Height() / 5);
 }
 
-void Object::NextPosition(Grid<int32> csv) {
+void Object::NextPosition(Grid<int32>& csv) {
 	//移動先が壁の場合
 	if (csv[nextPosition] == 1) {
 		//nextPositionを現在の座標にする
@@ -51,6 +51,8 @@ Point Object::GetNextVector(int dir) {
 			return Point{ 1, 0 };
 			break;
 	}
+
+	return Point{ 0,0 };
 }
 
 void Object::SetCurrentPosition(Point pos) {

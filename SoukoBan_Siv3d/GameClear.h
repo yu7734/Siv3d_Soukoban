@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include "Common.h"
-#include "Game.h"
 
 class GameClear : public App::Scene {
 public:

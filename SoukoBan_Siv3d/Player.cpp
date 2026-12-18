@@ -11,25 +11,19 @@ Player::Player(int x, int y) : Object(x, y), m_isClear(false) {
 //移動処理
 void Player::Move() {
 	if (m_isClear) return;//クリアしていたら操作不可
-	if (KeyLeft.down() || KeyA.down()) {
-		direction = LEFT;
-		nextPosition += GetNextVector(direction);//左に1マス移動
-	}
-	else if (KeyRight.down() || KeyD.down()) {
-		direction = RIGHT;
-		nextPosition += GetNextVector(direction);
-	}
-	else if (KeyUp.down() || KeyW.down()) {
-		direction = UP;
-		nextPosition += GetNextVector(direction);
-	}
-	else if (KeyDown.down() || KeyS.down()) {
-		direction = DOWN;
-		nextPosition += GetNextVector(direction);
-	}
+
+	//キーに応じて向き変更
+	if (KeyLeft.down() || KeyA.down())      direction = LEFT;
+	else if (KeyRight.down() || KeyD.down())direction = RIGHT;
+	else if (KeyUp.down() || KeyW.down())   direction = UP;
+	else if (KeyDown.down() || KeyS.down()) direction = DOWN;
+	else return;
+
+	//向きに応じて次の移動先を変更
+	nextPosition = currentPosition + GetNextVector(direction);
 }
 
-bool Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
+bool Player::TryMove(Grid<int32> csvPath, Array<Block>& blocks) {
 
 	const Point before = currentPosition;
 
@@ -83,25 +77,9 @@ bool Player::NextPosition(Grid<int32> csvPath, Array<Block>& blocks) {
 
 //プレイヤーの方向に応じて描画
 void Player::Draw() const {
-	switch (direction)
-	{
-	case UP:
-		textures[UP].draw(currentPosition.x * Map::Get_MAP_CHIP_SIZE() + Scene::Width() / 5,
-				 currentPosition.y * Map::Get_MAP_CHIP_SIZE() + Scene::Height() / 5);
-		break;
-	case DOWN:
-		textures[DOWN].draw(currentPosition.x * Map::Get_MAP_CHIP_SIZE() + Scene::Width() / 5,
-				 currentPosition.y * Map::Get_MAP_CHIP_SIZE() + Scene::Height() / 5);
-		break;
-	case LEFT:
-		textures[LEFT].draw(currentPosition.x * Map::Get_MAP_CHIP_SIZE() + Scene::Width() / 5,
-				 currentPosition.y * Map::Get_MAP_CHIP_SIZE() + Scene::Height() / 5);
-		break;
-	case RIGHT:
-		textures[RIGHT].draw(currentPosition.x * Map::Get_MAP_CHIP_SIZE() + Scene::Width() / 5,
-				 currentPosition.y * Map::Get_MAP_CHIP_SIZE() + Scene::Height() / 5);
-		break;
-	}
+	int32 size = Map::Get_MAP_CHIP_SIZE();
+	textures[direction].draw(currentPosition.x * size + Scene::Width() / 5,
+		currentPosition.y * size + Scene::Height() / 5);
 }
 
 int16 Player::GetDirection() { return direction; }
