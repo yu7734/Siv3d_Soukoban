@@ -21,6 +21,9 @@ void Player::Move() {
 
 	//向きに応じて次の移動先を変更
 	nextPosition = currentPosition + GetNextVector(direction);
+
+	//SE再生
+	walkSE.playOneShot();
 }
 
 bool Player::TryMove(Grid<int32> csvPath, Array<Block>& blocks) {

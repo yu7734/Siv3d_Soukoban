@@ -47,6 +47,10 @@ private:
 
 	const int32 m_minMove = 9;
 	int32 m_moveCount;
+
+	//BGM読み込み
+	const Audio gameBGM{ U"example/Audio/BGM/447_BPM100.mp3", Loop::Yes };
+
 };
 
 //

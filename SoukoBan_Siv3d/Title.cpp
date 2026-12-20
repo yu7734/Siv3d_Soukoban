@@ -3,6 +3,8 @@
 Title::Title(const InitData& init) 
 	: IScene{ init }{
 
+	titleBGM.play();
+
 }
 
 void Title::update() {

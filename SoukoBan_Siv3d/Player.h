@@ -17,4 +17,7 @@ public:
 
 private:
 	bool m_isClear;
+
+	//SE読み込み
+	const Audio walkSE{ U"example/Audio/SE/カーソル移動3.mp3" };
 };

@@ -18,4 +18,7 @@ private:
 
 	Transition m_startTransition{ 0.4s, 0.2s };
 	Transition m_exitTransition{ 0.4s, 0.2s };
+
+	//タイトルBGM読み込み
+	const Audio titleBGM { U"example/Audio/BGM/296_BPM85.mp3", Loop::Yes };
 };
