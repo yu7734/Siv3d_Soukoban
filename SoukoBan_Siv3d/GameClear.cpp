@@ -12,7 +12,7 @@ void GameClear::updateGameClear() {
 	m_titleTransition.update(m_titleButton.mouseOver());
 
 	if (m_titleButton.leftClicked()) {
-		changeScene(SceneState::Title, 1.0s);
+		changeScene(SceneState::Title, 2.0s);
 	}
 }
 
